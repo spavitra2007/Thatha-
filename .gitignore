@@ -1,0 +1,33 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+
+# Editor settings
+.vscode/
+
+# Generated audio
+*.wav
+*.mp3
+*.ogg
+
+# Logs
+*.log
