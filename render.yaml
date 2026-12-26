@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: thatha-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: FRONTEND_ORIGIN
+        value: http://localhost:5173,https://thatha-tamil-ai.netlify.app
+      - key: VOICE_REMOTE_URL
+        sync: false
+      - key: VOICE_REMOTE_API_KEY
+        sync: false
+      - key: VOICE_REMOTE_NFE_STEPS
+        value: "32"
+      - key: VOICE_REMOTE_TIMEOUT_SECONDS
+        value: "120"
+      - key: VOICE_REMOTE_FALLBACK_LOCAL
+        value: "false"
