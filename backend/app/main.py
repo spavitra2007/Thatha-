@@ -16,9 +16,15 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="THATA API", lifespan=lifespan)
 
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in FRONTEND_ORIGIN.split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[FRONTEND_ORIGIN],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
